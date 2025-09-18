@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蜂と旗のアニメーション</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #87CEEB 0%, #98FB98 50%, #FFE4B5 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .sky {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.8) 3px, transparent 3px),
+                radial-gradient(circle at 40% 40%, rgba(255,255,255,0.6) 2px, transparent 2px),
+                radial-gradient(circle at 60% 10%, rgba(255,255,255,0.7) 4px, transparent 4px),
+                radial-gradient(circle at 80% 30%, rgba(255,255,255,0.5) 3px, transparent 3px);
+            animation: twinkle 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        .bee-container {
+            position: absolute;
+            width: 80px;
+            height: 50px;
+            animation: fly 8s ease-in-out infinite;
+        }
+
+        .bee1 {
+            top: 20%;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .bee2 {
+            top: 40%;
+            left: -100px;
+            animation-delay: 2s;
+        }
+
+        .bee3 {
+            top: 60%;
+            left: -100px;
+            animation-delay: 4s;
+        }
+
+        @keyframes fly {
+            0% {
+                transform: translateX(0) translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateX(400px) translateY(-30px) rotate(5deg);
+            }
+            50% {
+                transform: translateX(800px) translateY(20px) rotate(-3deg);
+            }
+            75% {
+                transform: translateX(1200px) translateY(-10px) rotate(2deg);
+            }
+            100% {
+                transform: translateX(calc(100vw + 100px)) translateY(0) rotate(0deg);
+            }
+        }
+
+        .bee {
+            position: relative;
+            width: 40px;
+            height: 30px;
+        }
+
+        .bee-body {
+            width: 30px;
+            height: 20px;
+            background: linear-gradient(45deg, #FFD700 0%, #FFA500 50%, #FFD700 100%);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .bee-stripes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent 0px,
+                transparent 4px,
+                #000 4px,
+                #000 6px
+            );
+            border-radius: 50%;
+            opacity: 0.7;
+        }
+
+        .bee-head {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: #333;
+            border-radius: 50%;
+            top: 2.5px;
+            left: -8px;
+        }
+
+        .bee-eyes {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            top: 3px;
+            left: 2px;
+        }
+
+        .bee-eyes::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            left: 6px;
+        }
+
+        .wing {
+            position: absolute;
+            width: 20px;
+            height: 12px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 50%;
+            top: -5px;
+            animation: wingFlap 0.2s ease-in-out infinite alternate;
+        }
+
+        .wing-left {
+            left: 5px;
+            transform-origin: bottom center;
+        }
+
+        .wing-right {
+            left: 15px;
+            transform-origin: bottom center;
+        }
+
+        @keyframes wingFlap {
+            0% { transform: rotateX(0deg); }
+            100% { transform: rotateX(30deg); }
+        }
+
+        .flag {
+            position: absolute;
+            right: -45px;
+            top: -15px;
+            width: 30px;
+            height: 20px;
+        }
+
+        .flag-pole {
+            position: absolute;
+            width: 2px;
+            height: 40px;
+            background: #8B4513;
+            left: 0;
+            top: -10px;
+        }
+
+        .flag-cloth {
+            position: absolute;
+            width: 25px;
+            height: 18px;
+            background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+            left: 2px;
+            top: -5px;
+            border-radius: 0 3px 3px 0;
+            animation: flagWave 0.5s ease-in-out infinite alternate;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* 生活編の旗（青系） */
+        .bee1 .flag-cloth {
+            background: linear-gradient(45deg, #4A90E2, #7BB3F0);
+        }
+
+        /* 楽しむ編の旗（オレンジ系） */
+        .bee2 .flag-cloth {
+            background: linear-gradient(45deg, #FF9500, #FFB84D);
+        }
+
+        /* 助かる編の旗（緑系） */
+        .bee3 .flag-cloth {
+            background: linear-gradient(45deg, #4CAF50, #81C784);
+        }
+
+        @keyframes flagWave {
+            0% { transform: skewX(0deg); }
+            100% { transform: skewX(5deg); }
+        }
+
+        .message-flags {
+            position: absolute;
+            top: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            pointer-events: none;
+            width: 95%;
+            max-width: 600px;
+            align-items: center;
+            height: 70%;
+        }
+
+        .message-slot {
+            width: 100%;
+            height: 80px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .message-flag {
+            background: rgba(255,255,255,0.95);
+            padding: 16px 24px;
+            border-radius: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            font-family: 'Hiragino Kaku Gothic Pro', sans-serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+            border-left: 8px solid #FF6B6B;
+            opacity: 0;
+            transform: translateX(-50%) translateY(20px);
+            max-width: 500px;
+            word-wrap: break-word;
+            text-align: left;
+            transition: all 0.5s ease;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 90%;
+            line-height: 1.4;
+        }
+
+        .message-flag.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* 生活編メッセージ（青系背景） */
+        .message-flag.seikatsu {
+            background: linear-gradient(135deg, rgba(74, 144, 226, 0.15), rgba(123, 179, 240, 0.15));
+            border-left: 8px solid #4A90E2;
+            color: #2C5282;
+        }
+
+        /* 楽しむ編メッセージ（オレンジ系背景） */
+        .message-flag.tanoshimu {
+            background: linear-gradient(135deg, rgba(255, 149, 0, 0.15), rgba(255, 184, 77, 0.15));
+            border-left: 8px solid #FF9500;
+            color: #C05621;
+        }
+
+        /* 助かる編メッセージ（緑系背景） */
+        .message-flag.tasukaru {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.15), rgba(129, 199, 132, 0.15));
+            border-left: 8px solid #4CAF50;
+            color: #2E7D32;
+        }
+
+        .title {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #333;
+            font-family: 'Hiragino Kaku Gothic Pro', sans-serif;
+            font-size: 24px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.8);
+            z-index: 10;
+        }
+
+        .clouds {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255,255,255,0.8);
+            border-radius: 50px;
+            animation: cloudMove 20s linear infinite;
+        }
+
+        .cloud1 {
+            width: 80px;
+            height: 40px;
+            top: 15%;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .cloud2 {
+            width: 120px;
+            height: 60px;
+            top: 25%;
+            left: -150px;
+            animation-delay: 10s;
+        }
+
+        .cloud3 {
+            width: 100px;
+            height: 50px;
+            top: 35%;
+            left: -120px;
+            animation-delay: 5s;
+        }
+
+        @keyframes cloudMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 200px)); }
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: rgba(255,255,255,0.8);
+            border-radius: 50px;
+        }
+
+        .cloud::before {
+            width: 60%;
+            height: 80%;
+            top: -40%;
+            left: 20%;
+        }
+
+        .cloud::after {
+            width: 80%;
+            height: 100%;
+            top: -50%;
+            right: 20%;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 20px;
+            }
+            
+            .message-flag {
+                font-size: 20px;
+                padding: 14px 20px;
+                max-width: 400px;
+                line-height: 1.3;
+            }
+
+            .message-slot {
+                height: 70px;
+            }
+
+            .message-flags {
+                width: 98%;
+                max-width: 500px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sky"></div>
+    
+    <div class="clouds">
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+    </div>
+
+    <div class="title">🐝 八戸市の課題あるあるを運ぶ蜂たち 🚩</div>
+
+    <div class="bee-container bee1">
+        <div class="bee">
+            <div class="bee-body">
+                <div class="bee-stripes"></div>
+            </div>
+            <div class="bee-head">
+                <div class="bee-eyes"></div>
+            </div>
+            <div class="wing wing-left"></div>
+            <div class="wing wing-right"></div>
+            <div class="flag">
+                <div class="flag-pole"></div>
+                <div class="flag-cloth"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bee-container bee2">
+        <div class="bee">
+            <div class="bee-body">
+                <div class="bee-stripes"></div>
+            </div>
+            <div class="bee-head">
+                <div class="bee-eyes"></div>
+            </div>
+            <div class="wing wing-left"></div>
+            <div class="wing wing-right"></div>
+            <div class="flag">
+                <div class="flag-pole"></div>
+                <div class="flag-cloth"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bee-container bee3">
+        <div class="bee">
+            <div class="bee-body">
+                <div class="bee-stripes"></div>
+            </div>
+            <div class="bee-head">
+                <div class="bee-eyes"></div>
+            </div>
+            <div class="wing wing-left"></div>
+            <div class="wing wing-right"></div>
+            <div class="flag">
+                <div class="flag-pole"></div>
+                <div class="flag-cloth"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="message-flags" id="messageContainer">
+        <!-- 固定スロットがここに作成されます -->
+    </div>
+
+    <script>
+        // 全ての課題データ
+        const allMessages = [
+            // 生活編
+            { text: "バイト終わりにバスがなくて、帰り道が不便", category: "seikatsu" },
+            { text: "市役所に行くのに半日つぶれてしまう", category: "seikatsu" },
+            { text: "奨学金や証明書の手続き、もっとスマホでできたらいいのに", category: "seikatsu" },
+            { text: "町内会で何やってるかがわからない", category: "seikatsu" },
+            { text: "イベント情報がまとまってなくて探すのが大変", category: "seikatsu" },
+            { text: "市のHPは文字が多くて、知りたいことにすぐたどりつけない", category: "seikatsu" },
+            { text: "Wi-Fiがつながる場所が限られていて不便", category: "seikatsu" },
+            { text: "バスや電車の遅れがアプリでわかれば安心", category: "seikatsu" },
+            { text: "自転車で移動しやすい道がもっとあればいいのに", category: "seikatsu" },
+            { text: "公共施設の混雑状況をスマホで知りたい", category: "seikatsu" },
+            { text: "スーパーや病院へのアクセスが高齢者には大変そう", category: "seikatsu" },
+            { text: "電子マネーが使えないお店や窓口がまだ残っている", category: "seikatsu" },
+            { text: "防災情報がバラバラで、どこを見ればいいか迷う", category: "seikatsu" },
+            { text: "引っ越してきた友達が、生活ルールを知るのに苦労していた", category: "seikatsu" },
+            { text: "カーブミラーが汚損で見えずらい", category: "seikatsu" },
+            { text: "駐車場の空きが事前にわかれば便利", category: "seikatsu" },
+            { text: "空き家が増えていて、治安や景観が気になる", category: "seikatsu" },
+            { text: "公共施設の予約がもっと簡単にできたら助かる", category: "seikatsu" },
+            { text: "病院の診察予約がネットで全部できればいいのに", category: "seikatsu" },
+            { text: "家の近くの街灯が少なくて夜道が怖い", category: "seikatsu" },
+            
+            // 楽しむ編
+            { text: "学生が集まれる無料の場所が少ない", category: "tanoshimu" },
+            { text: "せっかくイベントがあるのに、知るのはいつも終わった後", category: "tanoshimu" },
+            { text: "八戸のいいところを県外の友達に伝えづらい", category: "tanoshimu" },
+            { text: "無料Wi-Fiが少なくて、まち歩きのときに不便", category: "tanoshimu" },
+            { text: "祭りや花火大会の情報がまとまってない", category: "tanoshimu" },
+            { text: "部活動やサークル以外で気軽に発表できる場が欲しい", category: "tanoshimu" },
+            { text: "地元アーティストやクリエイターの作品を見る機会が少ない", category: "tanoshimu" },
+            { text: "八食センターや市場の魅力をもっと若い人にも伝えたい", category: "tanoshimu" },
+            { text: "冬は外に出るのがつらく、遊べる屋内の場が少ない", category: "tanoshimu" },
+            { text: "観光客と地元の人が交流できる仕掛けがあると面白い", category: "tanoshimu" },
+            { text: "バスや電車でスタンプラリーできたら楽しそう", category: "tanoshimu" },
+            { text: "八戸の歴史や文化がもっと分かりやすく体験できると良い", category: "tanoshimu" },
+            { text: "「推しスポット」を気軽に紹介できるアプリが欲しい", category: "tanoshimu" },
+            { text: "ライブや演劇の情報が届きにくい", category: "tanoshimu" },
+            { text: "大学や高校の文化祭と地域イベントがつながると楽しそう", category: "tanoshimu" },
+            { text: "海や山でアクティビティできる場を増やしたい", category: "tanoshimu" },
+            { text: "学生が観光案内のボランティアに関われると良い", category: "tanoshimu" },
+            { text: "八戸らしい土産や商品をもっと知ってほしい", category: "tanoshimu" },
+            { text: "学生向けに安く利用できる観光体験があると嬉しい", category: "tanoshimu" },
+            { text: "まちの夜の楽しみ方が少ない気がする", category: "tanoshimu" },
+            
+            // 助かる編
+            { text: "おばあちゃんがスマホを使えなくて病院予約に困っている", category: "tasukaru" },
+            { text: "雪の日にどの道が通れるのか分からない", category: "tasukaru" },
+            { text: "災害のとき、避難所がどこかわかりづらい", category: "tasukaru" },
+            { text: "高齢者が一人で暮らしていて心配", category: "tasukaru" },
+            { text: "子育ての相談を気軽にできる場が欲しい", category: "tasukaru" },
+            { text: "進路や就職の悩みを話せる相手が少ない", category: "tasukaru" },
+            { text: "いじめや心の悩みを匿名で相談できたら安心", category: "tasukaru" },
+            { text: "留学生や外国人の友達が生活情報を得にくそう", category: "tasukaru" },
+            { text: "お年寄りが買い物に行くのにバスがなくて大変", category: "tasukaru" },
+            { text: "救急車を呼ぶほどではない体調不良のときに困る", category: "tasukaru" },
+            { text: "災害時に家族とすぐ連絡が取れる仕組みが欲しい", category: "tasukaru" },
+            { text: "子どもの見守りを地域で分担できれば安心", category: "tasukaru" },
+            { text: "夜道が暗くて安全面が不安", category: "tasukaru" },
+            { text: "消費者トラブル（ネット詐欺など）に相談できる場所が知られていない", category: "tasukaru" },
+            { text: "高齢者がATMで困っている場面をよく見る", category: "tasukaru" },
+            { text: "ボランティア活動に参加したいけど情報がまとまっていない", category: "tasukaru" },
+            { text: "医療や介護の人手不足が身近な不安につながっている", category: "tasukaru" },
+            { text: "公共施設のバリアフリーがまだ足りない", category: "tasukaru" },
+            { text: "食べ物や生活必需品の値上がりが心配", category: "tasukaru" },
+            { text: "猛暑や大雨のときに安心できる居場所や情報がもっと欲しい", category: "tasukaru" }
+        ];
+
+        const container = document.getElementById('messageContainer');
+        const maxMessages = 6;
+        const messageSlots = [];
+        const slotTimers = [];
+
+        function createSlots() {
+            for (let i = 0; i < maxMessages; i++) {
+                const slot = document.createElement('div');
+                slot.className = 'message-slot';
+                slot.setAttribute('data-slot-id', i);
+                container.appendChild(slot);
+                messageSlots[i] = {
+                    element: slot,
+                    currentMessage: null
+                };
+                slotTimers[i] = null;
+            }
+        }
+
+        function createMessageElement(messageData) {
+            const div = document.createElement('div');
+            div.className = `message-flag ${messageData.category}`;
+            div.textContent = messageData.text;
+            
+            // 直接スタイルを設定して確実に24pxにする
+            div.style.fontSize = '24px';
+            div.style.fontWeight = '600';
+            div.style.lineHeight = '1.4';
+            div.style.fontFamily = '"Hiragino Kaku Gothic Pro", "ヒラギノ角ゴ Pro W3", Meiryo, sans-serif';
+            
+            return div;
+        }
+
+        function getRandomMessage() {
+            return allMessages[Math.floor(Math.random() * allMessages.length)];
+        }
+
+        function updateSlot(slotIndex) {
+            const slot = messageSlots[slotIndex];
+            
+            if (slot.currentMessage) {
+                slot.currentMessage.classList.remove('show');
+                setTimeout(() => {
+                    if (slot.currentMessage && slot.currentMessage.parentNode) {
+                        slot.element.removeChild(slot.currentMessage);
+                    }
+                    showNewMessage(slotIndex);
+                }, 500);
+            } else {
+                showNewMessage(slotIndex);
+            }
+        }
+
+        function showNewMessage(slotIndex) {
+            const slot = messageSlots[slotIndex];
+            
+            const messageData = getRandomMessage();
+            const messageElement = createMessageElement(messageData);
+            slot.element.appendChild(messageElement);
+
+            setTimeout(() => {
+                messageElement.classList.add('show');
+            }, 50);
+
+            slot.currentMessage = messageElement;
+        }
+
+        function scheduleNextUpdate(slotIndex) {
+            if (slotTimers[slotIndex]) {
+                clearTimeout(slotTimers[slotIndex]);
+            }
+
+            const displayTime = 4000 + Math.random() * 6000;
+            slotTimers[slotIndex] = setTimeout(() => {
+                updateSlot(slotIndex);
+                scheduleNextUpdate(slotIndex);
+            }, displayTime);
+        }
+
+        function initializeMessages() {
+            for (let i = 0; i < maxMessages; i++) {
+                setTimeout(() => {
+                    updateSlot(i);
+                    setTimeout(() => {
+                        scheduleNextUpdate(i);
+                    }, 1000);
+                }, i * 300);
+            }
+        }
+
+        setTimeout(() => {
+            createSlots();
+            initializeMessages();
+        }, 1000);
+    </script>
+</body>
+</html>
